@@ -46,8 +46,7 @@ h1{font:700 clamp(2.1rem,4.6vw,3.5rem)/1.08 var(--display);letter-spacing:-.02em
 :lang(ja) h1,:lang(zh-Hans) h1{line-height:1.3;letter-spacing:0;font-size:clamp(1.9rem,3.7vw,2.9rem)}
 :lang(ja) h1{word-break:auto-phrase}
 .lead{font-size:1.2rem;line-height:1.55;margin:0 0 1.75rem;max-width:34rem}
-.store{margin:0;font-weight:650;font-size:1.1rem}
-.req{margin:.25rem 0 0;color:var(--mat-soft)}
+.req{margin:0;color:var(--mat-soft)}
 
 .demo{margin:0}
 .shot{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:#46557c;
@@ -77,6 +76,17 @@ h2{font:700 clamp(1.5rem,2.6vw,2.1rem)/1.2 var(--display);letter-spacing:-.01em;
 .two ul{padding-left:1.2rem}
 .mail{font:700 1.3rem/1.3 var(--display);overflow-wrap:anywhere}
 
+.ver{border-top:1px solid var(--rule)}
+.ver h2{margin-bottom:.9rem}
+.ver p{max-width:44rem;margin:0 0 1.75rem}
+.ver table{width:100%;border-collapse:collapse;line-height:1.4}
+.ver th,.ver td{width:33.33%;padding:.85rem 1.25rem .85rem 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);overflow-wrap:break-word;hyphens:auto}
+.ver thead th{font-family:var(--display);font-size:1.1rem;border-bottom:2px solid var(--ink)}
+.ver thead th:last-child{border-bottom-color:var(--orange)}
+.ver tbody th{font-weight:400;color:var(--soft)}
+.ver td:last-child{font-weight:650}
+.ver .note{margin:1.25rem 0 0;color:var(--soft)}
+
 /* policy */
 .phead{padding:clamp(1rem,3vw,2.25rem) 0 clamp(2rem,4vw,3.25rem)}
 .phead h1{margin:0;font-size:clamp(2rem,4.4vw,3.2rem);hyphens:auto;overflow-wrap:break-word}
@@ -100,6 +110,9 @@ footer p{margin:.2rem 0}
 }
 @media (max-width:40rem){
   .does{grid-template-columns:minmax(0,1fr)}
+  .ver table{font-size:.94rem;table-layout:fixed}
+  .ver th,.ver td{padding-right:.7rem}
+  .ver thead th{font-size:1rem}
   .top{gap:.35rem 1.4rem}
   .langs{order:1}
   .top::after{content:"";order:2;flex-basis:100%}
