@@ -1,74 +1,643 @@
 <!DOCTYPE html>
 <html lang="zh-Hans">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ALBIO：在 Mac 上裁剪并校正老照片的翻拍图</title>
-<meta name="description" content="ALBIO 会找到图像中的纸质照片，裁掉背景并校正角度。您的照片始终留在您的 Mac 上。">
-<link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="apple-touch-icon" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALBIO Mac 版：干净端正的老相册照片</title>
+  <meta name="description" content="ALBIO Mac 版可自动查找翻拍图和扫描件中老照片的边缘，裁掉周围桌面，校正倾斜，并根据人物自动旋转画面。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c111d">
+  <link rel="icon" type="image/png" href="../assets/icon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="alternate" hreflang="en" href="https://albioapp.github.io/albio-support/">
+  <link rel="alternate" hreflang="ru" href="https://albioapp.github.io/albio-support/ru/">
+  <link rel="alternate" hreflang="es" href="https://albioapp.github.io/albio-support/es/">
+  <link rel="alternate" hreflang="fr" href="https://albioapp.github.io/albio-support/fr/">
+  <link rel="alternate" hreflang="de" href="https://albioapp.github.io/albio-support/de/">
+  <link rel="alternate" hreflang="it" href="https://albioapp.github.io/albio-support/it/">
+  <link rel="alternate" hreflang="ja" href="https://albioapp.github.io/albio-support/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://albioapp.github.io/albio-support/zh-hans/">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-<a class="skip" href="#main">跳到正文</a>
-<header class="mat">
-<div class="wrap">
-<div class="top">
-<a class="brand" href="../zh-hans/"><img src="../assets/logo.png" alt="" width="56" height="56">ALBIO</a>
-<a href="../zh-hans/privacy/">隐私</a>
-<a href="../zh-hans/#support">支持</a>
-<details class="langs"><summary aria-label="语言: 简体中文">简体中文</summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../ru/" lang="ru" hreflang="ru">Русский</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../it/" lang="it" hreflang="it">Italiano</a></li><li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a></li></ul></details>
-</div>
-<div class="hero">
-<div>
-<h1>把老相册的翻拍照变成干净端正的图像</h1>
-<p class="lead">用手机拍下相册，然后在 ALBIO 中打开这些图像。它会找到每张照片，裁掉周围的桌面，并校正角度。</p>
-<p class="req">适用于搭载 Apple 芯片的 Mac，macOS 14 或更高版本</p>
-</div>
-<div class="demo">
-<input type="checkbox" id="fix">
-<div class="shot"><div class="print"><svg viewBox="0 0 400 300" role="img" aria-label="插图：一张老旧的家庭照片斜放在桌面上，四个角上有橙色控制点"><rect width="400" height="300" fill="#f3eee2"/><g><clipPath id="c"><rect x="16" y="16" width="368" height="268"/></clipPath><g clip-path="url(#c)"><rect x="16" y="16" width="368" height="268" fill="#cfc4ae"/><path d="M16 150q60-46 130-22t120-16 134 26v60H16z" fill="#a99c84"/><path d="M16 200q110-18 200-8t168-6v98H16z" fill="#8a7d67"/><path d="M196 206v-86l64-40 66 40v86z" fill="#e4dac6"/><path d="M182 126l78-52 80 52-8 10-72-46-70 46z" fill="#4d4335"/><path d="M286 78h16v26l-16-10z" fill="#5d5243"/><path d="M212 142h28v30h-28zM282 142h28v30h-28z" fill="#5d5243"/><path d="M226 142v30M212 157h28M296 142v30M282 157h28" stroke="#e4dac6" stroke-width="2"/><path d="M250 206v-54h22v54z" fill="#6d6150"/><path d="M62 212v-64h10v64z" fill="#4d4335"/><circle cx="67" cy="116" r="38" fill="#6d6150"/><circle cx="44" cy="134" r="22" fill="#786b58"/><circle cx="92" cy="136" r="24" fill="#5d5243"/><g fill="#3d3529"><circle cx="146" cy="170" r="11"/><path d="M129 246l4-52q13-10 26 0l4 52h-13v18h-7v-18h-1v18h-7v-18z"/></g><g fill="#efe7d6"><path d="M172 252l12-50q10-8 20 0l12 50z"/><path d="M184 252h7v14h-7zM197 252h7v14h-7z" fill="#5d5243"/></g><circle cx="194" cy="184" r="10" fill="#5d5243"/><g fill="#5a4f40"><circle cx="230" cy="214" r="8"/><path d="M220 256l2-30q8-6 16 0l2 30h-7v10h-5v-10h-1v10h-5v-10z"/></g></g><path d="M16 96L118 16" stroke="#f3eee2" stroke-width="2" opacity=".55"/></g></svg><i></i><i></i><i></i><i></i></div></div>
-<label for="fix"><span class="a">裁剪并校正</span><span class="b">显示原图</span></label>
-</div>
-</div>
-</div>
-</header>
-<main id="main" class="wrap">
-<section class="band">
-<h2>ALBIO 的功能</h2>
-<dl class="does"><div><dt>查找边缘</dt><dd>ALBIO 会查找照片的四个角，裁掉背景并校正透视。</dd></div><div><dt>可自行移动四角</dt><dd>如果反光或花哨的相册页遮住了边缘，您可以自己将四角拖到正确位置。</dd></div><div><dt>处理整个文件夹</dt><dd>在完整版中，您可以打开文件夹及其子文件夹，检查结果，然后一起存储。</dd></div><div><dt>保留原始文件</dt><dd>结果会存储为新文件。原始图像不会被更改、重新命名或删除。</dd></div></dl>
-</section>
-<section class="band ver" id="versions">
-<h2>免费版与完整版</h2>
-<p>ALBIO 可免费下载，您可以先用自己的照片查看效果。通过一次性 App 内购买可解锁完整版。</p>
-<table>
-<thead><tr><th scope="col">功能</th><th scope="col">免费版</th><th scope="col">完整版</th></tr></thead>
-<tbody><tr><th scope="row">可同时打开的照片</th><td>最多 3 张</td><td>不限</td></tr><tr><th scope="row">存储</th><td>每次一张</td><td>逐张或一次全部存储</td></tr><tr><th scope="row">照片信息</th><td>说明</td><td>说明、地点和其他栏位</td></tr><tr><th scope="row">导出格式</th><td>JPEG</td><td>JPEG、PNG、HEIC</td></tr><tr><th scope="row">照片质量</th><td>最高 80%</td><td>最高 100%</td></tr></tbody>
-</table>
-<p class="note">查找边缘、校正透视和移动四角在两个版本中完全相同。</p>
-</section>
-<div class="band two">
-<section>
-<h2>您的照片始终留在您的 Mac 上</h2>
-<p>没有帐户，没有广告，也没有分析工具。ALBIO 仅为 Apple 地图服务和 App 内购买项目连接互联网。</p>
-<p><a href="privacy/">阅读隐私政策</a></p>
-</section>
-<section id="support">
-<h2>支持</h2>
-<p>如有疑问、问题或想法，请写信给我们：</p>
-<p><a class="mail" href="mailto:albiophoto@gmail.com">albiophoto@gmail.com</a></p>
-<p>为便于我们尽快答复，请注明：</p>
-<ul><li>ALBIO 和 macOS 的版本</li><li>您执行的操作以及发生的情况</li></ul>
-<p>除非不用照片就无法说明问题，否则请不要附上照片。</p>
-</section>
-</div>
-</main>
-<footer>
-<div class="wrap">
-<ul aria-label="语言"><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../ru/" lang="ru" hreflang="ru">Русский</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../it/" lang="it" hreflang="it">Italiano</a></li><li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a></li></ul>
-<p>开发者：Aleksandr Postnikov</p>
-<p>Mac、macOS 和 Mac App Store 是 Apple Inc. 的商标。</p>
-</div>
-</footer>
+<a class="skip-link" href="#main">跳到正文</a>
+
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="albio-liquid-refract" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.009 0.015" numOctaves="2" seed="11" result="noise"/>
+        <feGaussianBlur in="noise" stdDeviation="5" result="smoothNoise"/>
+        <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+    <header class="site-header" id="site-header">
+    <div class="nav-shell">
+      <nav class="nav-capsule lg-surface lg-on-dark lg-refract" aria-label="主导航">
+        <a class="brand" href="#top" aria-label="ALBIO，返回页面顶部">
+          <img src="../assets/img/logo.png" width="28" height="28" alt="" decoding="async">
+          <span>ALBIO</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#features">功能</a></li>
+          <li><a href="#how-it-works">使用方法</a></li>
+          <li><a href="#versions">版本</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#support">支持</a></li>
+        </ul>
+
+        <div class="nav-actions">
+                    <details class="lang-picker" id="lang-picker">
+            <summary aria-label="选择语言">
+              <span>简体中文</span>
+              <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="lang-popover lg-surface lg-on-photo lg-refract" role="region" aria-label="选择语言"><a href="../" lang="en" hreflang="en">English</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a></div>
+          </details>
+
+                    <a class="btn-cta btn-cta-sm" href="#download">下载</a>
+
+          <details class="mobile-menu" id="mobile-menu">
+            <summary aria-label="打开菜单">
+              <svg class="icon-open" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M3 6H15M3 12H15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <svg class="icon-close" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </summary>
+            <div class="mobile-sheet lg-surface lg-on-photo lg-refract">
+              <ul class="mobile-nav-list">
+                <li><a href="#features">功能</a></li>
+                <li><a href="#how-it-works">使用方法</a></li>
+                <li><a href="#versions">版本</a></li>
+                <li><a href="#faq">常见问题</a></li>
+                <li><a href="#support">支持</a></li>
+              </ul>
+              <div class="mobile-lang-block">
+                <p class="mobile-lang-title">语言</p>
+                <div class="mobile-lang-grid"><a href="../" lang="en" hreflang="en">English</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a></div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+        <section class="hero" id="top" data-header-theme="dark">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img class="hero-bg-photo" src="../assets/img/car-before.webp" width="1600" height="1200" alt="" decoding="async">
+        <div class="hero-bg-strip">
+          <img src="../assets/img/street.webp" width="720" height="900" alt="" decoding="async">
+          <img src="../assets/img/wedding.webp" width="1000" height="720" alt="" decoding="async">
+          <img src="../assets/img/portrait.webp" width="700" height="1010" alt="" decoding="async">
+          <img src="../assets/img/beach.webp" width="800" height="800" alt="" decoding="async">
+        </div>
+        <div class="hero-bg-scrim"></div>
+      </div>
+
+      <div class="container-wide hero-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">
+              <img src="../assets/img/logo.png" width="22" height="22" alt="" decoding="async">
+              <span>ALBIO Mac 版</span>
+            </p>
+
+            <h1>让老相册里的照片<br>变得干净又端正</h1>
+
+            <p class="hero-sub">
+              用手机拍下纸质照片，ALBIO 会自动查找边缘、裁掉周围桌面并校正倾斜。
+            </p>
+
+            <div class="hero-cta-row" id="download">
+                            <a class="btn-cta" href="#download">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M9 2.75V11.5M9 11.5L5.75 8.25M9 11.5L12.25 8.25M3.25 14.25H14.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>在 Mac App Store 下载</span>
+              </a>
+              <a class="btn-glass lg-surface lg-on-dark lg-refract" href="#interface">应用窗口</a>
+            </div>
+
+            <p class="hero-meta">适用于搭载 Apple 芯片的 Mac，macOS 14 或更高版本</p>
+          </div>
+
+          <div class="stage-column">
+            <div class="compare-stage" id="hero-compare" data-before-text="当前显示桌面上的翻拍原图" data-after-text="当前显示经 ALBIO 处理后的成品照片" data-split-text="处理前：{a}%，处理后：{b}%">
+                            <div class="compare-after">
+                <img
+                  class="compare-after-print"
+                  src="../assets/img/car-after.webp"
+                  width="1400"
+                  height="1020"
+                  alt="汽车旁一位年轻人的老照片，已经由 ALBIO 整齐裁剪并校正拉直"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+              </div>
+
+                            <div class="compare-before" aria-hidden="true">
+                <img
+                  class="compare-before-img"
+                  src="../assets/img/car-before.webp"
+                  width="1600"
+                  height="1200"
+                  alt=""
+                  fetchpriority="high"
+                  decoding="async"
+                >
+                <div class="detect-overlay">
+                  <svg class="detect-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <polygon class="detect-quad-glow" points="12.5,18.6 84.3,12.0 87.8,81.8 15.7,88.7"/>
+                    <polygon class="detect-quad" points="12.5,18.6 84.3,12.0 87.8,81.8 15.7,88.7"/>
+                  </svg>
+                  <span class="corner-dot" style="left: 12.5%; top: 18.6%;"></span>
+                  <span class="corner-dot" style="left: 84.3%; top: 12.0%;"></span>
+                  <span class="corner-dot" style="left: 87.8%; top: 81.8%;"></span>
+                  <span class="corner-dot" style="left: 15.7%; top: 88.7%;"></span>
+
+                  <span class="corner-angle" style="left: 15.2%; top: 21.4%;">89.0°</span>
+                  <span class="corner-angle" style="right: 18.2%; top: 15.2%;">90.3°</span>
+                  <span class="corner-angle" style="right: 14.8%; bottom: 20.6%;">90.2°</span>
+                  <span class="corner-angle" style="left: 18.4%; bottom: 14.4%;">90.5°</span>
+                </div>
+              </div>
+
+                            <span class="stage-label stage-label-before" id="pill-before">桌面翻拍原图</span>
+              <span class="stage-label stage-label-after" id="pill-after">ALBIO 处理后</span>
+
+                            <div class="compare-divider" id="compare-divider">
+                <div class="compare-beam" aria-hidden="true"></div>
+                <button
+                  type="button"
+                  class="compare-handle lg-surface lg-on-photo lg-refract"
+                  id="compare-handle"
+                  role="slider"
+                  aria-label="ALBIO 处理前后效果对比"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="50"
+                  aria-valuetext="画面一半为处理前，一半为处理后"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M9 7L4 12L9 17M15 7L20 12L15 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+                            <div class="stage-dock lg-surface lg-on-photo lg-refract" role="group" aria-label="示例查看模式">
+                <button type="button" data-stage-mode="before" aria-pressed="false">处理前</button>
+                <button type="button" data-stage-mode="split" aria-pressed="true">对比</button>
+                <button type="button" data-stage-mode="after" aria-pressed="false">处理后</button>
+              </div>
+            </div>
+
+            <p class="stage-hint">左右拖移玻璃滑块，或切换画面底部的查看模式。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <div id="features">
+            <section class="act-rotate" data-header-theme="dark">
+        <div class="container">
+          <div class="act-rotate-head">
+            <h2>细致数字化，省去繁琐步骤</h2>
+            <p class="lead">ALBIO 负责查找边缘、校正和旋转，同时让您完全掌控每一张图像。</p>
+          </div>
+
+          <div class="rotate-editorial">
+            <div class="rotate-interactive" id="family-interactive">
+              <input class="rotate-radio" type="radio" name="family-view" id="family-before">
+              <input class="rotate-radio" type="radio" name="family-view" id="family-after" checked>
+
+              <div class="rotate-stage" id="family-stage">
+                <div class="rotate-layer rotate-layer-before">
+                  <img
+                    src="../assets/img/family-before.webp"
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                    decoding="async"
+                    alt="一张倒放在深色桌面上的老家庭照片"
+                  >
+                </div>
+                <div class="rotate-layer rotate-layer-after">
+                  <img
+                    src="../assets/img/family-after.webp"
+                    width="1000"
+                    height="700"
+                    loading="lazy"
+                    decoding="async"
+                    alt="同一张家庭照片经 ALBIO 自动旋转并校正后的效果"
+                  >
+                </div>
+
+                <div class="rotate-switch-dock lg-surface lg-on-photo lg-refract" role="group" aria-label="显示家庭照旋转前或旋转后的画面">
+                  <label class="label-before" for="family-before">处理前</label>
+                  <label class="label-after" for="family-after">处理后</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="rotate-copy">
+              <h3>根据人物自动旋转</h3>
+              <p>即使照片在桌面上倒放或横放，也无需手动旋转。ALBIO 会识别画面中的人物，自动将图像转正。</p>
+              <p class="rotate-note">点按图像或切换按钮，即可对比原图与处理结果。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+            <section class="act-precision" data-header-theme="light">
+        <div class="container">
+          <div class="precision-grid">
+            <article class="precision-item">
+              <span class="precision-index" aria-hidden="true">01</span>
+              <h3>自动查找边缘</h3>
+              <p>应用会自动查找图像中照片的轮廓，裁掉周围桌面，并校正透视。</p>
+            </article>
+
+            <article class="precision-item">
+              <span class="precision-index" aria-hidden="true">02</span>
+              <h3>手动精细调整</h3>
+              <p>如有需要，可自行微调边框。随时点按“自动检测”，即可恢复应用自动找到的轮廓。</p>
+              <div class="tool-strip" aria-label="手动调整工具">
+                <span>四角</span>
+                <span>网格</span>
+                <span>倾斜</span>
+                <span>边距</span>
+                <span class="tool-accent">自动检测</span>
+              </div>
+            </article>
+
+            <article class="precision-item">
+              <span class="precision-index" aria-hidden="true">03</span>
+              <h3>原始文件保持不变</h3>
+              <p>原始图像会原封不动地留在原处。ALBIO 始终会将成品照片存储为新文件。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+            <section class="act-archive" data-header-theme="dark">
+        <div class="container-wide">
+          <div class="archive-editorial">
+            <div>
+              <h2>信息直接写入文件</h2>
+              <p>将照片背后的故事直接写入照片文件。描述可免费使用，日期、地图上的地点和人物姓名将在完整版中解锁。</p>
+            </div>
+            <div class="archive-subcol">
+              <h3>整文件夹打开，一次全部存储</h3>
+              <p>直接打开存放相册原图的文件夹，逐张检查画面；在完整版中，一键即可存储所有成品照片。</p>
+            </div>
+          </div>
+
+          <div class="archive-desk">
+            <div class="archive-gallery" id="archive-gallery">
+              <figure class="archival-print archival-print-1">
+                <img src="../assets/img/street.webp" width="720" height="900" loading="lazy" decoding="async" alt="城市街道上两位女士的端正成品老照片">
+              </figure>
+              <figure class="archival-print archival-print-2">
+                <img src="../assets/img/wedding.webp" width="1000" height="720" loading="lazy" decoding="async" alt="花园里一对新人的端正成品老结婚照">
+              </figure>
+              <figure class="archival-print archival-print-3">
+                <img src="../assets/img/portrait.webp" width="700" height="1010" loading="lazy" decoding="async" alt="一位微笑女士的端正成品老肖像照">
+              </figure>
+              <figure class="archival-print archival-print-4">
+                <img src="../assets/img/beach.webp" width="800" height="800" loading="lazy" decoding="async" alt="海滩上的端正成品老家庭照">
+              </figure>
+            </div>
+
+                        <aside class="meta-inspector lg-surface lg-on-photo lg-refract" aria-label="写入照片文件的信息">
+              <div class="meta-inspector-head">
+                <span>文件中的信息</span>
+                <span class="meta-inspector-badge">ALBIO</span>
+              </div>
+              <dl class="meta-rows">
+                <div class="meta-row">
+                  <dt>描述</dt>
+                  <dd class="meta-free">免费可用</dd>
+                </div>
+                <div class="meta-row">
+                  <dt>日期</dt>
+                  <dd>完整版解锁</dd>
+                </div>
+                <div class="meta-row">
+                  <dt>地点</dt>
+                  <dd>完整版可在地图上选点</dd>
+                </div>
+                <div class="meta-row">
+                  <dt>人物</dt>
+                  <dd>完整版可填写人物姓名</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </div>
+
+        <section class="window-section" id="interface" data-header-theme="light">
+      <div class="container-wide">
+        <div class="window-head">
+          <h2>一个窗口，一切一目了然</h2>
+          <p class="lead">左侧是照片列表，中间是调整边框的工作区，右侧是成品效果和信息栏。</p>
+        </div>
+
+        <div class="window-stage">
+          <div class="window-glow" aria-hidden="true"></div>
+          <div class="window-visual" id="window-visual" data-zone="all">
+            <img
+              src="../assets/img/app-window.webp"
+              width="1844"
+              height="1098"
+              loading="lazy"
+              decoding="async"
+              alt="Mac 上的 ALBIO 应用窗口：左侧是包含十张原图的列表，中间是带有已识别边框和四角的画面，右侧是端正的成品照片以及描述、日期、地点和姓名栏"
+            >
+            <div class="window-focus-box" aria-hidden="true"></div>
+          </div>
+
+          <div class="window-controls">
+            <div class="window-dock lg-surface lg-on-light lg-refract" role="group" aria-label="高亮显示 ALBIO 窗口区域">
+              <button type="button" data-window-zone="all" aria-pressed="true">整个窗口</button>
+              <button type="button" data-window-zone="left" aria-pressed="false">列表</button>
+              <button type="button" data-window-zone="center" aria-pressed="false">工作区</button>
+              <button type="button" data-window-zone="right" aria-pressed="false">成品与信息</button>
+            </div>
+          </div>
+
+          <div class="window-zones">
+            <div class="zone-item" data-zone-card="left">
+              <div class="zone-label">左侧</div>
+              <h3>原图列表</h3>
+              <p>所有已打开的文件一目了然，可轻松切换画面并查看处理状态。</p>
+            </div>
+            <div class="zone-item" data-zone-card="center">
+              <div class="zone-label">中间</div>
+              <h3>工作区</h3>
+              <p>大图显示已找到边框的原图，方便检查四角，需要时可微调边界。</p>
+            </div>
+            <div class="zone-item" data-zone-card="right">
+              <div class="zone-label">右侧</div>
+              <h3>成品与信息</h3>
+              <p>即刻可见端正的成品照片，下方提供描述、日期、地图地点、姓名和倾斜调整项。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <section class="steps-section" id="how-it-works" data-header-theme="light">
+      <div class="container">
+        <div class="steps-inner">
+          <div class="steps-header">
+            <h2>简单三步</h2>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-item">
+              <span class="step-num" aria-hidden="true">1</span>
+              <h3>用手机翻拍或扫描</h3>
+              <p>在均匀光线下用手机拍下纸质照片，或使用扫描仪扫描。每张画面中应只有一张照片。</p>
+            </article>
+
+            <article class="step-item">
+              <span class="step-num" aria-hidden="true">2</span>
+              <h3>将原图拖入 ALBIO</h3>
+              <p>将单个文件或整个文件夹拖入应用窗口，ALBIO 会自动查找边缘、校正画面并旋转至正确方向。</p>
+            </article>
+
+            <article class="step-item">
+              <span class="step-num" aria-hidden="true">3</span>
+              <h3>检查并存储</h3>
+              <p>查看处理效果，如有需要可微调边框、补充照片信息，然后存储成品照片。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <section class="privacy-section" id="privacy" data-header-theme="dark">
+      <div class="container">
+        <div class="privacy-grid">
+          <div>
+            <h2>家庭照片始终留在您的 Mac 上</h2>
+            <p class="lead">ALBIO 在您的电脑本地处理照片，您无需将私人照片存档上传至任何第三方服务器。</p>
+            <a class="privacy-link lg-surface lg-on-dark lg-refract" href="privacy/">
+              <span>隐私政策</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+
+          <ul class="privacy-points">
+            <li>
+              <span class="privacy-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.8L5.2 9.4L10.5 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>所有照片处理均在您的 Mac 本地完成。</span>
+            </li>
+            <li>
+              <span class="privacy-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.8L5.2 9.4L10.5 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>无需账户，无广告，也无分析工具。</span>
+            </li>
+            <li>
+              <span class="privacy-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.8L5.2 9.4L10.5 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>仅在使用 Apple 地图服务和 App 内购买项目时需要联网。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+        <section class="versions-section" id="versions" data-header-theme="light">
+      <div class="container">
+        <div class="versions-head">
+          <h2>免费版与完整版</h2>
+          <p class="lead">免费试用 ALBIO。通过一次性 App 内购买即可解锁完整版。</p>
+        </div>
+
+        <p class="versions-common">
+          自动查找边缘、旋转和手动调整在两个版本中完全相同。
+        </p>
+
+        <table class="versions-ledger">
+          <caption class="sr-only">ALBIO 免费版与完整版对比</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">功能</span></th>
+              <th scope="col">
+                <span class="plan-sub">上手体验</span>
+                <span class="plan-title">免费版</span>
+              </th>
+              <th scope="col" class="col-full">
+                <span class="plan-sub">一次性 App 内购买</span>
+                <span class="plan-title">完整版</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">同时打开照片</th>
+              <td data-plan="免费版">最多 3 张</td>
+              <td class="col-full" data-plan="完整版">不限</td>
+            </tr>
+            <tr>
+              <th scope="row">存储</th>
+              <td data-plan="免费版">每次一张</td>
+              <td class="col-full" data-plan="完整版">逐张或一次全部存储</td>
+            </tr>
+            <tr>
+              <th scope="row">文件中的信息</th>
+              <td data-plan="免费版">描述</td>
+              <td class="col-full" data-plan="完整版">描述、日期、地点、人物</td>
+            </tr>
+            <tr>
+              <th scope="row">格式</th>
+              <td data-plan="免费版">JPEG</td>
+              <td class="col-full" data-plan="完整版">JPEG, PNG, HEIC</td>
+            </tr>
+            <tr>
+              <th scope="row">质量</th>
+              <td data-plan="免费版">最高 80%</td>
+              <td class="col-full" data-plan="完整版">最高 100%</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="versions-cta">
+                    <a class="btn-cta" href="#download">在 Mac App Store 下载</a>
+          <p class="versions-meta">适用于搭载 Apple 芯片的 Mac，macOS 14 或更高版本</p>
+        </div>
+      </div>
+    </section>
+
+        <section class="faq-section" id="faq" data-header-theme="light">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-sticky">
+            <h2>ALBIO 常见问题</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>
+                <span>会修改原始照片吗？</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p>不会。原始文件保持不变，ALBIO 会将处理后的照片另存为新文件。</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>照片会上传到互联网吗？</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p>不会。照片在您的 Mac 本地处理，仅在使用 Apple 地图服务和 App 内购买项目时需要联网。</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>可以在一张画面里拍多张照片吗？</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p>目前 ALBIO 每张画面仅处理一张照片。</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>应用支持哪些 Mac？</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p>ALBIO 支持搭载 Apple 芯片且运行 macOS 14 或更高版本的 Mac。</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>可以将 ALBIO 用于工作吗？</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p>不可以。本应用仅限个人、家庭及居家使用。</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <div class="closing-band" data-header-theme="dark">
+    <section class="support-block" id="support">
+      <div class="container">
+        <h2>使用 ALBIO 需要帮助？</h2>
+        <p>如果您在使用过程中遇到问题，或想联系开发者，请发送邮件至支持邮箱。</p>
+        <a class="support-mail lg-surface lg-on-dark lg-refract" href="mailto:albiophoto@gmail.com">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect x="2" y="3.5" width="14" height="11" rx="2.2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M3 5L9 9.5L15 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>albiophoto@gmail.com</span>
+        </a>
+        <p class="support-tip">为便于我们尽快答复，请注明 ALBIO 和 macOS 的版本、您执行的操作以及发生的情况。除非不附照片就无法说明问题，否则请不要附上照片。</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <a class="brand" href="#top" aria-label="ALBIO，返回页面顶部">
+            <img src="../assets/img/logo.png" width="26" height="26" alt="" loading="lazy" decoding="async">
+            <span>ALBIO</span>
+          </a>
+
+                    <ul class="footer-langs" aria-label="网站语言"><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../ru/" lang="ru" hreflang="ru">Русский</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../it/" lang="it" hreflang="it">Italiano</a></li><li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a></li></ul>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-legal">
+            <a href="privacy/">隐私</a>
+            <span>开发者：Aleksandr Postnikov</span>
+          </div>
+          <p class="footer-trademark">Mac、macOS 和 Mac App Store 是 Apple Inc. 的商标。</p>
+        </div>
+        <p class="footer-ai">本网站上的老照片由 AI 生成。</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../assets/site.js"></script>
 </body>
 </html>

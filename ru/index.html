@@ -1,74 +1,643 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ALBIO: обрезка и выравнивание снимков старых фотографий на Mac</title>
-<meta name="description" content="ALBIO находит фотографию на снимке, убирает фон и исправляет наклон. Ваши фотографии остаются на вашем Mac.">
-<link rel="icon" type="image/png" href="../assets/icon.png">
-<link rel="apple-touch-icon" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALBIO для Mac: ровные фотографии из старых альбомов</title>
+  <meta name="description" content="ALBIO для Mac автоматически находит края старых фотографий на снимках, убирает стол вокруг, исправляет наклон и поворачивает кадры по людям.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c111d">
+  <link rel="icon" type="image/png" href="../assets/icon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="alternate" hreflang="en" href="https://albioapp.github.io/albio-support/">
+  <link rel="alternate" hreflang="ru" href="https://albioapp.github.io/albio-support/ru/">
+  <link rel="alternate" hreflang="es" href="https://albioapp.github.io/albio-support/es/">
+  <link rel="alternate" hreflang="fr" href="https://albioapp.github.io/albio-support/fr/">
+  <link rel="alternate" hreflang="de" href="https://albioapp.github.io/albio-support/de/">
+  <link rel="alternate" hreflang="it" href="https://albioapp.github.io/albio-support/it/">
+  <link rel="alternate" hreflang="ja" href="https://albioapp.github.io/albio-support/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://albioapp.github.io/albio-support/zh-hans/">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-<a class="skip" href="#main">Перейти к содержанию</a>
-<header class="mat">
-<div class="wrap">
-<div class="top">
-<a class="brand" href="../ru/"><img src="../assets/logo.png" alt="" width="56" height="56">ALBIO</a>
-<a href="../ru/privacy/">Конфиденциальность</a>
-<a href="../ru/#support">Поддержка</a>
-<details class="langs"><summary aria-label="Язык: Русский">Русский</summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../ru/" lang="ru" hreflang="ru" aria-current="true">Русский</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../it/" lang="it" hreflang="it">Italiano</a></li><li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details>
-</div>
-<div class="hero">
-<div>
-<h1>Ровные чистые фотографии из снимков старого альбома</h1>
-<p class="lead">Снимите альбом на телефон и откройте снимки в ALBIO. Программа найдёт каждую фотографию, уберёт стол вокруг неё и исправит наклон.</p>
-<p class="req">Для Mac с Apple silicon, macOS 14 или новее</p>
-</div>
-<div class="demo">
-<input type="checkbox" id="fix">
-<div class="shot"><div class="print"><svg viewBox="0 0 400 300" role="img" aria-label="Рисунок: старая семейная фотография лежит на столе под углом, на четырёх углах оранжевые маркеры"><rect width="400" height="300" fill="#f3eee2"/><g><clipPath id="c"><rect x="16" y="16" width="368" height="268"/></clipPath><g clip-path="url(#c)"><rect x="16" y="16" width="368" height="268" fill="#cfc4ae"/><path d="M16 150q60-46 130-22t120-16 134 26v60H16z" fill="#a99c84"/><path d="M16 200q110-18 200-8t168-6v98H16z" fill="#8a7d67"/><path d="M196 206v-86l64-40 66 40v86z" fill="#e4dac6"/><path d="M182 126l78-52 80 52-8 10-72-46-70 46z" fill="#4d4335"/><path d="M286 78h16v26l-16-10z" fill="#5d5243"/><path d="M212 142h28v30h-28zM282 142h28v30h-28z" fill="#5d5243"/><path d="M226 142v30M212 157h28M296 142v30M282 157h28" stroke="#e4dac6" stroke-width="2"/><path d="M250 206v-54h22v54z" fill="#6d6150"/><path d="M62 212v-64h10v64z" fill="#4d4335"/><circle cx="67" cy="116" r="38" fill="#6d6150"/><circle cx="44" cy="134" r="22" fill="#786b58"/><circle cx="92" cy="136" r="24" fill="#5d5243"/><g fill="#3d3529"><circle cx="146" cy="170" r="11"/><path d="M129 246l4-52q13-10 26 0l4 52h-13v18h-7v-18h-1v18h-7v-18z"/></g><g fill="#efe7d6"><path d="M172 252l12-50q10-8 20 0l12 50z"/><path d="M184 252h7v14h-7zM197 252h7v14h-7z" fill="#5d5243"/></g><circle cx="194" cy="184" r="10" fill="#5d5243"/><g fill="#5a4f40"><circle cx="230" cy="214" r="8"/><path d="M220 256l2-30q8-6 16 0l2 30h-7v10h-5v-10h-1v10h-5v-10z"/></g></g><path d="M16 96L118 16" stroke="#f3eee2" stroke-width="2" opacity=".55"/></g></svg><i></i><i></i><i></i><i></i></div></div>
-<label for="fix"><span class="a">Обрезать и выровнять</span><span class="b">Показать исходный снимок</span></label>
-</div>
-</div>
-</div>
-</header>
-<main id="main" class="wrap">
-<section class="band">
-<h2>Что делает ALBIO</h2>
-<dl class="does"><div><dt>Находит края</dt><dd>ALBIO ищет четыре угла фотографии, обрезает фон и исправляет перспективу.</dd></div><div><dt>Даёт подвинуть углы</dt><dd>Если край закрыл блик или пёстрая страница альбома, перетащите углы на место сами.</dd></div><div><dt>Обрабатывает целые папки</dt><dd>В полной версии откройте папку вместе с вложенными, проверьте результат и сохраните всё сразу.</dd></div><div><dt>Не трогает оригиналы</dt><dd>Результат сохраняется в новые файлы. Исходные снимки не изменяются, не переименовываются и не удаляются.</dd></div></dl>
-</section>
-<section class="band ver" id="versions">
-<h2>Бесплатная и полная версия</h2>
-<p>ALBIO можно скачать бесплатно и проверить на своих фотографиях. Полную версию открывает разовая встроенная покупка.</p>
-<table>
-<thead><tr><th scope="col">Возможность</th><th scope="col">Бесплатная</th><th scope="col">Полная версия</th></tr></thead>
-<tbody><tr><th scope="row">Фотографий одновременно</th><td>До 3</td><td>Без ограничения</td></tr><tr><th scope="row">Сохранение</th><td>По одной фотографии</td><td>По одной или все сразу</td></tr><tr><th scope="row">Сведения о фотографии</th><td>Описание</td><td>Описание, место и остальные поля</td></tr><tr><th scope="row">Форматы экспорта</th><td>JPEG</td><td>JPEG, PNG, HEIC</td></tr><tr><th scope="row">Качество фото</th><td>До 80%</td><td>До 100%</td></tr></tbody>
-</table>
-<p class="note">Поиск краёв, исправление перспективы и перемещение углов в обеих версиях работают одинаково.</p>
-</section>
-<div class="band two">
-<section>
-<h2>Фотографии остаются на вашем Mac</h2>
-<p>Нет учётных записей, рекламы и аналитики. ALBIO выходит в интернет только для карт Apple и встроенных покупок.</p>
-<p><a href="privacy/">Читать политику конфиденциальности</a></p>
-</section>
-<section id="support">
-<h2>Поддержка</h2>
-<p>Напишите нам, если есть вопрос, проблема или идея:</p>
-<p><a class="mail" href="mailto:albiophoto@gmail.com">albiophoto@gmail.com</a></p>
-<p>Чтобы мы ответили быстрее, укажите:</p>
-<ul><li>версии ALBIO и macOS</li><li>что вы сделали и что произошло</li></ul>
-<p>Не прикладывайте фотографии, если проблему можно объяснить без них.</p>
-</section>
-</div>
-</main>
-<footer>
-<div class="wrap">
-<ul aria-label="Язык"><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../ru/" lang="ru" hreflang="ru" aria-current="true">Русский</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../it/" lang="it" hreflang="it">Italiano</a></li><li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul>
-<p>Разработчик: Александр Постников</p>
-<p>Mac, macOS и Mac App Store являются товарными знаками Apple Inc.</p>
-</div>
-</footer>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="albio-liquid-refract" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.009 0.015" numOctaves="2" seed="11" result="noise"/>
+        <feGaussianBlur in="noise" stdDeviation="5" result="smoothNoise"/>
+        <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+    <header class="site-header" id="site-header">
+    <div class="nav-shell">
+      <nav class="nav-capsule lg-surface lg-on-dark lg-refract" aria-label="Основная навигация">
+        <a class="brand" href="#top" aria-label="ALBIO, в начало страницы">
+          <img src="../assets/img/logo.png" width="28" height="28" alt="" decoding="async">
+          <span>ALBIO</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#features">Возможности</a></li>
+          <li><a href="#how-it-works">Как это работает</a></li>
+          <li><a href="#versions">Версии</a></li>
+          <li><a href="#faq">Вопросы</a></li>
+          <li><a href="#support">Поддержка</a></li>
+        </ul>
+
+        <div class="nav-actions">
+                    <details class="lang-picker" id="lang-picker">
+            <summary aria-label="Выбор языка">
+              <span>Русский</span>
+              <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="lang-popover lg-surface lg-on-photo lg-refract" role="region" aria-label="Выбор языка"><a href="../" lang="en" hreflang="en">English</a><a href="../ru/" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></div>
+          </details>
+
+                    <a class="btn-cta btn-cta-sm" href="#download">Скачать</a>
+
+          <details class="mobile-menu" id="mobile-menu">
+            <summary aria-label="Открыть меню">
+              <svg class="icon-open" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M3 6H15M3 12H15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <svg class="icon-close" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </summary>
+            <div class="mobile-sheet lg-surface lg-on-photo lg-refract">
+              <ul class="mobile-nav-list">
+                <li><a href="#features">Возможности</a></li>
+                <li><a href="#how-it-works">Как это работает</a></li>
+                <li><a href="#versions">Версии</a></li>
+                <li><a href="#faq">Вопросы</a></li>
+                <li><a href="#support">Поддержка</a></li>
+              </ul>
+              <div class="mobile-lang-block">
+                <p class="mobile-lang-title">Язык</p>
+                <div class="mobile-lang-grid"><a href="../" lang="en" hreflang="en">English</a><a href="../ru/" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+        <section class="hero" id="top" data-header-theme="dark">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img class="hero-bg-photo" src="../assets/img/car-before.webp" width="1600" height="1200" alt="" decoding="async">
+        <div class="hero-bg-strip">
+          <img src="../assets/img/street.webp" width="720" height="900" alt="" decoding="async">
+          <img src="../assets/img/wedding.webp" width="1000" height="720" alt="" decoding="async">
+          <img src="../assets/img/portrait.webp" width="700" height="1010" alt="" decoding="async">
+          <img src="../assets/img/beach.webp" width="800" height="800" alt="" decoding="async">
+        </div>
+        <div class="hero-bg-scrim"></div>
+      </div>
+
+      <div class="container-wide hero-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">
+              <img src="../assets/img/logo.png" width="22" height="22" alt="" decoding="async">
+              <span>ALBIO для Mac</span>
+            </p>
+
+            <h1>Ровные чистые фотографии<br>из старых альбомов</h1>
+
+            <p class="hero-sub">
+              Снимите бумажную фотографию на телефон. ALBIO сама найдёт края, уберёт стол вокруг и исправит наклон.
+            </p>
+
+            <div class="hero-cta-row" id="download">
+                            <a class="btn-cta" href="#download">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M9 2.75V11.5M9 11.5L5.75 8.25M9 11.5L12.25 8.25M3.25 14.25H14.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Скачать в Mac App Store</span>
+              </a>
+              <a class="btn-glass lg-surface lg-on-dark lg-refract" href="#interface">Окно программы</a>
+            </div>
+
+            <p class="hero-meta">Для Mac с чипом Apple, macOS 14 или новее</p>
+          </div>
+
+          <div class="stage-column">
+            <div class="compare-stage" id="hero-compare" data-before-text="Показан исходный снимок на столе" data-after-text="Показана готовая фотография после ALBIO" data-split-text="Снимок до: {a}%, после: {b}%">
+                            <div class="compare-after">
+                <img
+                  class="compare-after-print"
+                  src="../assets/img/car-after.webp"
+                  width="1400"
+                  height="1020"
+                  alt="Старая фотография молодого человека у автомобиля, ровно обрезанная и выпрямленная в ALBIO"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+              </div>
+
+                            <div class="compare-before" aria-hidden="true">
+                <img
+                  class="compare-before-img"
+                  src="../assets/img/car-before.webp"
+                  width="1600"
+                  height="1200"
+                  alt=""
+                  fetchpriority="high"
+                  decoding="async"
+                >
+                <div class="detect-overlay">
+                  <svg class="detect-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <polygon class="detect-quad-glow" points="12.5,18.6 84.3,12.0 87.8,81.8 15.7,88.7"/>
+                    <polygon class="detect-quad" points="12.5,18.6 84.3,12.0 87.8,81.8 15.7,88.7"/>
+                  </svg>
+                  <span class="corner-dot" style="left: 12.5%; top: 18.6%;"></span>
+                  <span class="corner-dot" style="left: 84.3%; top: 12.0%;"></span>
+                  <span class="corner-dot" style="left: 87.8%; top: 81.8%;"></span>
+                  <span class="corner-dot" style="left: 15.7%; top: 88.7%;"></span>
+
+                  <span class="corner-angle" style="left: 15.2%; top: 21.4%;">89.0°</span>
+                  <span class="corner-angle" style="right: 18.2%; top: 15.2%;">90.3°</span>
+                  <span class="corner-angle" style="right: 14.8%; bottom: 20.6%;">90.2°</span>
+                  <span class="corner-angle" style="left: 18.4%; bottom: 14.4%;">90.5°</span>
+                </div>
+              </div>
+
+                            <span class="stage-label stage-label-before" id="pill-before">Снимок на столе</span>
+              <span class="stage-label stage-label-after" id="pill-after">После ALBIO</span>
+
+                            <div class="compare-divider" id="compare-divider">
+                <div class="compare-beam" aria-hidden="true"></div>
+                <button
+                  type="button"
+                  class="compare-handle lg-surface lg-on-photo lg-refract"
+                  id="compare-handle"
+                  role="slider"
+                  aria-label="Сравнение снимка до и после ALBIO"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="50"
+                  aria-valuetext="Половина кадра до, половина после"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M9 7L4 12L9 17M15 7L20 12L15 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+                            <div class="stage-dock lg-surface lg-on-photo lg-refract" role="group" aria-label="Режим просмотра примера">
+                <button type="button" data-stage-mode="before" aria-pressed="false">До</button>
+                <button type="button" data-stage-mode="split" aria-pressed="true">Сравнить</button>
+                <button type="button" data-stage-mode="after" aria-pressed="false">После</button>
+              </div>
+            </div>
+
+            <p class="stage-hint">Потяните стеклянную ручку влево или вправо либо переключите режим внизу кадра.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <div id="features">
+            <section class="act-rotate" data-header-theme="dark">
+        <div class="container">
+          <div class="act-rotate-head">
+            <h2>Аккуратная оцифровка без лишних действий</h2>
+            <p class="lead">ALBIO берёт на себя поиск границ, выравнивание и поворот, оставляя вам полный контроль над каждым снимком.</p>
+          </div>
+
+          <div class="rotate-editorial">
+            <div class="rotate-interactive" id="family-interactive">
+              <input class="rotate-radio" type="radio" name="family-view" id="family-before">
+              <input class="rotate-radio" type="radio" name="family-view" id="family-after" checked>
+
+              <div class="rotate-stage" id="family-stage">
+                <div class="rotate-layer rotate-layer-before">
+                  <img
+                    src="../assets/img/family-before.webp"
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Старая семейная фотография, лежащая на тёмном столе вверх ногами"
+                  >
+                </div>
+                <div class="rotate-layer rotate-layer-after">
+                  <img
+                    src="../assets/img/family-after.webp"
+                    width="1000"
+                    height="700"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Та же семейная фотография после автоматического поворота и выравнивания в ALBIO"
+                  >
+                </div>
+
+                <div class="rotate-switch-dock lg-surface lg-on-photo lg-refract" role="group" aria-label="Показать снимок семьи до или после поворота">
+                  <label class="label-before" for="family-before">До</label>
+                  <label class="label-after" for="family-after">После</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="rotate-copy">
+              <h3>Автоматический поворот по людям в кадре</h3>
+              <p>Если фотография лежала на столе вверх ногами или боком, не нужно крутить её вручную. ALBIO определяет людей в кадре и сама ставит снимок правильно.</p>
+              <p class="rotate-note">Нажмите на снимок или переключатель, чтобы сравнить исходный кадр и результат.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+            <section class="act-precision" data-header-theme="light">
+        <div class="container">
+          <div class="precision-grid">
+            <article class="precision-item">
+              <span class="precision-index" aria-hidden="true">01</span>
+              <h3>Автоматический поиск краёв</h3>
+              <p>Программа сама находит контур фотографии на снимке, убирает стол вокруг и выправляет перспективу.</p>
+            </article>
+
+            <article class="precision-item">
+              <span class="precision-index" aria-hidden="true">02</span>
+              <h3>Точная ручная настройка</h3>
+              <p>При необходимости поправьте рамку сами. Кнопка «Автопоиск» в любой момент вернёт найденный программой контур.</p>
+              <div class="tool-strip" aria-label="Инструменты ручной настройки">
+                <span>Углы</span>
+                <span>Сетка</span>
+                <span>Наклон</span>
+                <span>Отступ</span>
+                <span class="tool-accent">Автопоиск</span>
+              </div>
+            </article>
+
+            <article class="precision-item">
+              <span class="precision-index" aria-hidden="true">03</span>
+              <h3>Оригиналы не меняются</h3>
+              <p>Исходные снимки остаются на месте в прежнем виде. ALBIO всегда сохраняет готовые фотографии как новые файлы.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+            <section class="act-archive" data-header-theme="dark">
+        <div class="container-wide">
+          <div class="archive-editorial">
+            <div>
+              <h2>Сведения внутри файла</h2>
+              <p>Записывайте историю снимка прямо в файл фотографии. Описание доступно бесплатно, а дата, место на карте и имена людей открываются в полной версии.</p>
+            </div>
+            <div class="archive-subcol">
+              <h3>Целые папки и сохранение сразу</h3>
+              <p>Открывайте сразу папку со снимками из альбома, проверяйте кадры по очереди и сохраняйте все готовые фотографии одной кнопкой в полной версии.</p>
+            </div>
+          </div>
+
+          <div class="archive-desk">
+            <div class="archive-gallery" id="archive-gallery">
+              <figure class="archival-print archival-print-1">
+                <img src="../assets/img/street.webp" width="720" height="900" loading="lazy" decoding="async" alt="Готовая ровная старая фотография двух женщин на городской улице">
+              </figure>
+              <figure class="archival-print archival-print-2">
+                <img src="../assets/img/wedding.webp" width="1000" height="720" loading="lazy" decoding="async" alt="Готовая ровная старая свадебная фотография молодожёнов в саду">
+              </figure>
+              <figure class="archival-print archival-print-3">
+                <img src="../assets/img/portrait.webp" width="700" height="1010" loading="lazy" decoding="async" alt="Готовый ровный старый портрет улыбающейся женщины">
+              </figure>
+              <figure class="archival-print archival-print-4">
+                <img src="../assets/img/beach.webp" width="800" height="800" loading="lazy" decoding="async" alt="Готовая ровная старая семейная фотография на пляже">
+              </figure>
+            </div>
+
+                        <aside class="meta-inspector lg-surface lg-on-photo lg-refract" aria-label="Сведения, сохраняемые в файл фотографии">
+              <div class="meta-inspector-head">
+                <span>Сведения в файле</span>
+                <span class="meta-inspector-badge">ALBIO</span>
+              </div>
+              <dl class="meta-rows">
+                <div class="meta-row">
+                  <dt>Описание</dt>
+                  <dd class="meta-free">Доступно бесплатно</dd>
+                </div>
+                <div class="meta-row">
+                  <dt>Дата</dt>
+                  <dd>Открывается в полной версии</dd>
+                </div>
+                <div class="meta-row">
+                  <dt>Место</dt>
+                  <dd>Точка на карте в полной версии</dd>
+                </div>
+                <div class="meta-row">
+                  <dt>Люди</dt>
+                  <dd>Имена людей в полной версии</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </div>
+
+        <section class="window-section" id="interface" data-header-theme="light">
+      <div class="container-wide">
+        <div class="window-head">
+          <h2>Всё перед глазами в одном окне</h2>
+          <p class="lead">Слева список фотографий, в центре рабочая область для рамки, справа готовый результат и поля со сведениями.</p>
+        </div>
+
+        <div class="window-stage">
+          <div class="window-glow" aria-hidden="true"></div>
+          <div class="window-visual" id="window-visual" data-zone="all">
+            <img
+              src="../assets/img/app-window.webp"
+              width="1844"
+              height="1098"
+              loading="lazy"
+              decoding="async"
+              alt="Окно программы ALBIO на Mac: слева список из десяти снимков, в центре кадр с найденной рамкой и углами, справа ровный результат и поля описания, даты, места и имён"
+            >
+            <div class="window-focus-box" aria-hidden="true"></div>
+          </div>
+
+          <div class="window-controls">
+            <div class="window-dock lg-surface lg-on-light lg-refract" role="group" aria-label="Подсветить область окна ALBIO">
+              <button type="button" data-window-zone="all" aria-pressed="true">Всё окно</button>
+              <button type="button" data-window-zone="left" aria-pressed="false">Список</button>
+              <button type="button" data-window-zone="center" aria-pressed="false">Рабочая область</button>
+              <button type="button" data-window-zone="right" aria-pressed="false">Результат и сведения</button>
+            </div>
+          </div>
+
+          <div class="window-zones">
+            <div class="zone-item" data-zone-card="left">
+              <div class="zone-label">Слева</div>
+              <h3>Список снимков</h3>
+              <p>Все открытые файлы перед глазами, легко переключаться между кадрами и видеть статус обработки.</p>
+            </div>
+            <div class="zone-item" data-zone-card="center">
+              <div class="zone-label">В центре</div>
+              <h3>Рабочая область</h3>
+              <p>Крупный снимок с найденной рамкой, где удобно проверить углы и при желании поправить границы.</p>
+            </div>
+            <div class="zone-item" data-zone-card="right">
+              <div class="zone-label">Справа</div>
+              <h3>Результат и сведения</h3>
+              <p>Сразу видна ровная фотография, а под ней поля для описания, даты, места на карте, имён и наклона.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <section class="steps-section" id="how-it-works" data-header-theme="light">
+      <div class="container">
+        <div class="steps-inner">
+          <div class="steps-header">
+            <h2>Три простых шага</h2>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-item">
+              <span class="step-num" aria-hidden="true">1</span>
+              <h3>Снимите на телефон или отсканируйте</h3>
+              <p>Сфотографируйте бумажный снимок при ровном свете или воспользуйтесь сканером. В каждом кадре должна быть одна фотография.</p>
+            </article>
+
+            <article class="step-item">
+              <span class="step-num" aria-hidden="true">2</span>
+              <h3>Перетащите снимки в ALBIO</h3>
+              <p>Перенесите отдельные файлы или целую папку в окно программы. ALBIO найдёт края, выровняет кадр и повернёт его правильно.</p>
+            </article>
+
+            <article class="step-item">
+              <span class="step-num" aria-hidden="true">3</span>
+              <h3>Проверьте и сохраните</h3>
+              <p>Оцените результат, при желании уточните рамку, добавьте сведения о снимке и сохраните готовые фотографии.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <section class="privacy-section" id="privacy" data-header-theme="dark">
+      <div class="container">
+        <div class="privacy-grid">
+          <div>
+            <h2>Семейные снимки остаются на вашем Mac</h2>
+            <p class="lead">ALBIO обрабатывает фотографии локально, прямо на вашем компьютере. Вы не передаёте личный архив на сторонние серверы.</p>
+            <a class="privacy-link lg-surface lg-on-dark lg-refract" href="privacy/">
+              <span>Политика конфиденциальности</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+
+          <ul class="privacy-points">
+            <li>
+              <span class="privacy-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.8L5.2 9.4L10.5 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>Вся обработка фотографий проходит прямо на вашем Mac.</span>
+            </li>
+            <li>
+              <span class="privacy-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.8L5.2 9.4L10.5 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>Нет учётных записей, рекламы и аналитики.</span>
+            </li>
+            <li>
+              <span class="privacy-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.8L5.2 9.4L10.5 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>Интернет нужен только для карт Apple и встроенных покупок.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+        <section class="versions-section" id="versions" data-header-theme="light">
+      <div class="container">
+        <div class="versions-head">
+          <h2>Бесплатная и полная версия</h2>
+          <p class="lead">Попробуйте ALBIO бесплатно. Полная версия открывается разовой встроенной покупкой.</p>
+        </div>
+
+        <p class="versions-common">
+          Автоматический поиск краёв, поворот и ручная настройка в обеих версиях одинаковы.
+        </p>
+
+        <table class="versions-ledger">
+          <caption class="sr-only">Сравнение бесплатной и полной версии ALBIO</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Возможность</span></th>
+              <th scope="col">
+                <span class="plan-sub">Для знакомства</span>
+                <span class="plan-title">Бесплатная версия</span>
+              </th>
+              <th scope="col" class="col-full">
+                <span class="plan-sub">Разовая встроенная покупка</span>
+                <span class="plan-title">Полная версия</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Фотографий одновременно</th>
+              <td data-plan="Бесплатная">До 3</td>
+              <td class="col-full" data-plan="Полная">Без ограничения</td>
+            </tr>
+            <tr>
+              <th scope="row">Сохранение</th>
+              <td data-plan="Бесплатная">По одной</td>
+              <td class="col-full" data-plan="Полная">По одной или все сразу</td>
+            </tr>
+            <tr>
+              <th scope="row">Сведения в файле</th>
+              <td data-plan="Бесплатная">Описание</td>
+              <td class="col-full" data-plan="Полная">Описание, дата, место, люди</td>
+            </tr>
+            <tr>
+              <th scope="row">Форматы</th>
+              <td data-plan="Бесплатная">JPEG</td>
+              <td class="col-full" data-plan="Полная">JPEG, PNG, HEIC</td>
+            </tr>
+            <tr>
+              <th scope="row">Качество</th>
+              <td data-plan="Бесплатная">До 80%</td>
+              <td class="col-full" data-plan="Полная">До 100%</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="versions-cta">
+                    <a class="btn-cta" href="#download">Скачать в Mac App Store</a>
+          <p class="versions-meta">Для Mac с чипом Apple, macOS 14 или новее</p>
+        </div>
+      </div>
+    </section>
+
+        <section class="faq-section" id="faq" data-header-theme="light">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-sticky">
+            <h2>Частые вопросы об ALBIO</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>
+                <span>Меняются ли оригиналы фотографий?</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p>Нет. Исходные файлы остаются без изменений. ALBIO сохраняет обработанные фотографии отдельно как новые файлы.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Уходят ли фотографии в интернет?</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p>Нет. Фотографии обрабатываются локально на вашем Mac. Интернет используется только для карт Apple и встроенных покупок.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Можно ли снять несколько фотографий в одном кадре?</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p>Сейчас ALBIO обрабатывает по одной фотографии в кадре.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>На каких Mac работает программа?</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p>ALBIO работает на компьютерах Mac с чипом Apple и системой macOS 14 или новее.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Можно ли использовать ALBIO для работы?</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p>Нет. Программа предназначена только для личного, семейного и домашнего использования.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <div class="closing-band" data-header-theme="dark">
+    <section class="support-block" id="support">
+      <div class="container">
+        <h2>Нужна помощь с ALBIO?</h2>
+        <p>Если у вас возник вопрос по работе программы или вы хотите написать разработчику, отправьте письмо на почту поддержки.</p>
+        <a class="support-mail lg-surface lg-on-dark lg-refract" href="mailto:albiophoto@gmail.com">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect x="2" y="3.5" width="14" height="11" rx="2.2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M3 5L9 9.5L15 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>albiophoto@gmail.com</span>
+        </a>
+        <p class="support-tip">Чтобы мы ответили быстрее, укажите версии ALBIO и macOS, что вы сделали и что произошло. Не прикладывайте фотографии, если проблему можно объяснить без них.</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <a class="brand" href="#top" aria-label="ALBIO, в начало страницы">
+            <img src="../assets/img/logo.png" width="26" height="26" alt="" loading="lazy" decoding="async">
+            <span>ALBIO</span>
+          </a>
+
+                    <ul class="footer-langs" aria-label="Языки сайта"><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../ru/" lang="ru" hreflang="ru" aria-current="page">Русский</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../it/" lang="it" hreflang="it">Italiano</a></li><li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-legal">
+            <a href="privacy/">Конфиденциальность</a>
+            <span>Разработчик: Александр Постников</span>
+          </div>
+          <p class="footer-trademark">Mac, macOS и Mac App Store являются товарными знаками Apple Inc.</p>
+        </div>
+        <p class="footer-ai">Старые фотографии на сайте созданы с помощью ИИ.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../assets/site.js"></script>
 </body>
 </html>

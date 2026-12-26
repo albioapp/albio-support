@@ -1,36 +1,104 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Politique de confidentialité – ALBIO</title>
-<meta name="description" content="ALBIO repère le tirage dans votre image, supprime l’arrière-plan et corrige l’angle. Vos photos restent sur votre Mac.">
-<link rel="icon" type="image/png" href="../../assets/icon.png">
-<link rel="apple-touch-icon" href="../../assets/icon.png">
-<link rel="stylesheet" href="../../assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Politique de confidentialité – ALBIO</title>
+  <meta name="description" content="ALBIO repère le tirage dans votre image, supprime l’arrière-plan et corrige l’angle. Vos photos restent sur votre Mac.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c111d">
+  <link rel="icon" type="image/png" href="../../assets/icon.png">
+  <link rel="apple-touch-icon" href="../../assets/icon.png">
+  <link rel="alternate" hreflang="en" href="https://albioapp.github.io/albio-support/privacy/">
+  <link rel="alternate" hreflang="ru" href="https://albioapp.github.io/albio-support/ru/privacy/">
+  <link rel="alternate" hreflang="es" href="https://albioapp.github.io/albio-support/es/privacy/">
+  <link rel="alternate" hreflang="fr" href="https://albioapp.github.io/albio-support/fr/privacy/">
+  <link rel="alternate" hreflang="de" href="https://albioapp.github.io/albio-support/de/privacy/">
+  <link rel="alternate" hreflang="it" href="https://albioapp.github.io/albio-support/it/privacy/">
+  <link rel="alternate" hreflang="ja" href="https://albioapp.github.io/albio-support/ja/privacy/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://albioapp.github.io/albio-support/zh-hans/privacy/">
+  <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
-<a class="skip" href="#main">Aller au contenu</a>
-<header class="mat">
-<div class="wrap">
-<div class="top">
-<a class="brand" href="../../fr/"><img src="../../assets/logo.png" alt="" width="56" height="56">ALBIO</a>
-<a href="../../fr/privacy/" aria-current="page">Confidentialité</a>
-<a href="../../fr/#support">Assistance</a>
-<details class="langs"><summary aria-label="Langue: Français">Français</summary><ul><li><a href="../../privacy/" lang="en" hreflang="en">English</a></li><li><a href="../../ru/privacy/" lang="ru" hreflang="ru">Русский</a></li><li><a href="../../es/privacy/" lang="es" hreflang="es">Español</a></li><li><a href="../../fr/privacy/" lang="fr" hreflang="fr" aria-current="true">Français</a></li><li><a href="../../de/privacy/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../it/privacy/" lang="it" hreflang="it">Italiano</a></li><li><a href="../../ja/privacy/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../../zh-hans/privacy/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details>
-</div>
-<div class="phead"><h1>Politique de confidentialité</h1></div>
-</div>
-</header>
-<main id="main" class="wrap">
-<div class="policy">
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="albio-liquid-refract" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.009 0.015" numOctaves="2" seed="11" result="noise"/>
+        <feGaussianBlur in="noise" stdDeviation="5" result="smoothNoise"/>
+        <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+    <header class="site-header" id="site-header">
+    <div class="nav-shell">
+      <nav class="nav-capsule lg-surface lg-on-dark lg-refract" aria-label="Navigation principale">
+        <a class="brand" href="../" aria-label="ALBIO, retour en haut de page">
+          <img src="../../assets/img/logo.png" width="28" height="28" alt="" decoding="async">
+          <span>ALBIO</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="../#features">Fonctions</a></li>
+          <li><a href="../#how-it-works">Fonctionnement</a></li>
+          <li><a href="../#versions">Versions</a></li>
+          <li><a href="../#faq">Questions</a></li>
+          <li><a href="../#support">Assistance</a></li>
+        </ul>
+
+        <div class="nav-actions">
+                    <details class="lang-picker" id="lang-picker">
+            <summary aria-label="Choix de la langue">
+              <span>Français</span>
+              <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="lang-popover lg-surface lg-on-photo lg-refract" role="region" aria-label="Choix de la langue"><a href="../../privacy/" lang="en" hreflang="en">English</a><a href="../../ru/privacy/" lang="ru" hreflang="ru">Русский</a><a href="../../es/privacy/" lang="es" hreflang="es">Español</a><a href="../../fr/privacy/" lang="fr" hreflang="fr" aria-current="page">Français</a><a href="../../de/privacy/" lang="de" hreflang="de">Deutsch</a><a href="../../it/privacy/" lang="it" hreflang="it">Italiano</a><a href="../../ja/privacy/" lang="ja" hreflang="ja">日本語</a><a href="../../zh-hans/privacy/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></div>
+          </details>
+
+                    <a class="btn-cta btn-cta-sm" href="../#download">Télécharger</a>
+
+          <details class="mobile-menu" id="mobile-menu">
+            <summary aria-label="Ouvrir le menu">
+              <svg class="icon-open" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M3 6H15M3 12H15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <svg class="icon-close" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </summary>
+            <div class="mobile-sheet lg-surface lg-on-photo lg-refract">
+              <ul class="mobile-nav-list">
+                <li><a href="../#features">Fonctions</a></li>
+                <li><a href="../#how-it-works">Fonctionnement</a></li>
+                <li><a href="../#versions">Versions</a></li>
+                <li><a href="../#faq">Questions</a></li>
+                <li><a href="../#support">Assistance</a></li>
+              </ul>
+              <div class="mobile-lang-block">
+                <p class="mobile-lang-title">Langue</p>
+                <div class="mobile-lang-grid"><a href="../../privacy/" lang="en" hreflang="en">English</a><a href="../../ru/privacy/" lang="ru" hreflang="ru">Русский</a><a href="../../es/privacy/" lang="es" hreflang="es">Español</a><a href="../../fr/privacy/" lang="fr" hreflang="fr" aria-current="page">Français</a><a href="../../de/privacy/" lang="de" hreflang="de">Deutsch</a><a href="../../it/privacy/" lang="it" hreflang="it">Italiano</a><a href="../../ja/privacy/" lang="ja" hreflang="ja">日本語</a><a href="../../zh-hans/privacy/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="policy-hero" data-header-theme="dark"><div class="container"><h1>Politique de confidentialité</h1></div></section>
+    <section class="policy-body" data-header-theme="light"><div class="container policy-grid">
 <nav class="toc" aria-label="Sommaire"><b>Sommaire</b><ul><li><a href="#s1">1. En bref</a></li><li><a href="#s2">2. Ce que fait l’Application sur votre Mac</a></li><li><a href="#s3">3. Connexions à Internet et informations que nous pouvons recevoir</a></li><li><a href="#s4">4. Partage des données</a></li><li><a href="#s5">5. Dossiers cloud et sauvegardes</a></li><li><a href="#s6">6. Conservation, suppression et contrôle</a></li><li><a href="#s7">7. Vos droits</a></li><li><a href="#s8">8. Enfants</a></li><li><a href="#s9">9. Modifications de la présente politique</a></li><li><a href="#s10">10. Contact</a></li></ul></nav>
 <article>
 <p><strong>Application :</strong> ALBIO pour Mac (l’« Application »)</p>
 <p><strong>Développeur :</strong> Aleksandr Postnikov, développeur indépendant établi dans l’Illinois, États-Unis (« nous »)</p>
 <p><strong>Contact :</strong> <a href="mailto:albiophoto@gmail.com">albiophoto@gmail.com</a></p>
-<p><strong>Date d’entrée en vigueur :</strong> 21 décembre 2026</p>
-<p><strong>Usage prévu :</strong> l’Application est destinée à un usage personnel et non à un usage commercial.</p>
+<p><strong>Date d’entrée en vigueur :</strong> 23 décembre 2026</p>
+<p><strong>Usage prévu :</strong> l’Application est concédée sous licence uniquement pour un usage personnel et non commercial. Consultez le Contrat de licence.</p>
 <p>Ce texte est une traduction de la version anglaise. En cas de divergence, la version anglaise prévaut, sauf si la loi de votre pays en dispose autrement.</p>
 <h2 id="s1">1. En bref</h2>
 <ul>
@@ -81,14 +149,31 @@
 <p>Aleksandr Postnikov</p>
 <p><a href="mailto:albiophoto@gmail.com">albiophoto@gmail.com</a></p>
 </article>
-</div>
-</main>
-<footer>
-<div class="wrap">
-<ul aria-label="Langue"><li><a href="../../privacy/" lang="en" hreflang="en">English</a></li><li><a href="../../ru/privacy/" lang="ru" hreflang="ru">Русский</a></li><li><a href="../../es/privacy/" lang="es" hreflang="es">Español</a></li><li><a href="../../fr/privacy/" lang="fr" hreflang="fr" aria-current="true">Français</a></li><li><a href="../../de/privacy/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../it/privacy/" lang="it" hreflang="it">Italiano</a></li><li><a href="../../ja/privacy/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../../zh-hans/privacy/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul>
-<p>Créé par Aleksandr Postnikov</p>
-<p>Mac, macOS et Mac App Store sont des marques d’Apple Inc.</p>
-</div>
-</footer>
+    </div></section>
+  </main>
+  <div class="closing-band" data-header-theme="dark">
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <a class="brand" href="../" aria-label="ALBIO, retour en haut de page">
+            <img src="../../assets/img/logo.png" width="26" height="26" alt="" loading="lazy" decoding="async">
+            <span>ALBIO</span>
+          </a>
+
+                    <ul class="footer-langs" aria-label="Langues du site"><li><a href="../../privacy/" lang="en" hreflang="en">English</a></li><li><a href="../../ru/privacy/" lang="ru" hreflang="ru">Русский</a></li><li><a href="../../es/privacy/" lang="es" hreflang="es">Español</a></li><li><a href="../../fr/privacy/" lang="fr" hreflang="fr" aria-current="page">Français</a></li><li><a href="../../de/privacy/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../it/privacy/" lang="it" hreflang="it">Italiano</a></li><li><a href="../../ja/privacy/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../../zh-hans/privacy/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-legal">
+            <a href="./" aria-current="page">Confidentialité</a>
+            <span>Créé par Aleksandr Postnikov</span>
+          </div>
+          <p class="footer-trademark">Mac, macOS et Mac App Store sont des marques d’Apple Inc.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../../assets/site.js"></script>
 </body>
 </html>
